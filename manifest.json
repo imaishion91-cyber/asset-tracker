@@ -1,0 +1,9 @@
+{
+  "name": "資産推移家計簿",
+  "short_name": "資産推移",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1420",
+  "theme_color": "#1f6feb",
+  "icons": []
+}

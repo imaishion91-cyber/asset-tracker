@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>資産推移家計簿</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f6feb">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💹</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>資産推移家計簿</h1>
+</header>
+
+<main id="view-chart" class="view active">
+  <section class="card">
+    <div class="netnow-label">現在の純資産</div>
+    <div id="netNow" class="netnow-value">¥0</div>
+    <div id="netDelta" class="netnow-delta"></div>
+  </section>
+  <section class="card">
+    <h2>純資産の推移</h2>
+    <canvas id="trendChart" height="220"></canvas>
+  </section>
+  <section class="card">
+    <h2>内訳（直近）</h2>
+    <canvas id="breakdownChart" height="220"></canvas>
+  </section>
+  <p id="emptyHint" class="empty-hint" hidden>まだ記録がありません。「記録」タブから最初のデータを入力しましょう。</p>
+</main>
+
+<main id="view-add" class="view">
+  <section class="card">
+    <h2>資産を記録する</h2>
+    <form id="entryForm">
+      <label>日付
+        <input type="date" id="f-date" required>
+      </label>
+      <div id="categoryFields"></div>
+      <label>メモ（任意）
+        <input type="text" id="f-memo" placeholder="例）ボーナス反映">
+      </label>
+      <button type="submit" class="btn-primary">この内容で保存</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>カテゴリ管理</h2>
+    <div id="categoryManager"></div>
+    <div class="add-category-row">
+      <input type="text" id="newCategoryName" placeholder="新しいカテゴリ名">
+      <select id="newCategoryType">
+        <option value="asset">資産</option>
+        <option value="liability">負債</option>
+      </select>
+      <button type="button" id="addCategoryBtn" class="btn-secondary">追加</button>
+    </div>
+  </section>
+</main>
+
+<main id="view-history" class="view">
+  <section class="card">
+    <h2>記録履歴</h2>
+    <div id="historyList"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="view-chart">
+    <span class="nav-icon">📈</span><span>グラフ</span>
+  </button>
+  <button class="nav-btn" data-view="view-add">
+    <span class="nav-icon">➕</span><span>記録</span>
+  </button>
+  <button class="nav-btn" data-view="view-history">
+    <span class="nav-icon">🗂</span><span>履歴</span>
+  </button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="app.js"></script>
+</body>
+</html>
